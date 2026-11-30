@@ -39,11 +39,13 @@ React 18 or later is the only dependency.
 
 ### Or copy the source into your project
 
-Prefer to own the code? Every variant is also published as a [shadcn](https://ui.shadcn.com) registry item. The CLI copies it into `components/contrib-graphs`, along with the shared core it needs:
+Prefer to own the code? This repository is also a [shadcn](https://ui.shadcn.com) registry. The CLI copies a variant into `components/contrib-graphs`, along with the shared core it needs:
 
 ```bash
-npx shadcn@latest add https://ingfranciscastillo.github.io/contrib-graphs/r/classic-graph.json
+npx shadcn@latest add ingfranciscastillo/contrib-graphs/classic-graph
 ```
+
+The same items are on the docs site too, for example `https://ingfranciscastillo.github.io/contrib-graphs/r/classic-graph.json`.
 
 ```tsx
 import { ClassicGraph } from '@/components/contrib-graphs/variants/GridGraph'

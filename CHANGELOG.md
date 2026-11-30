@@ -6,11 +6,13 @@ All notable changes to the `contrib-graphs` package and its [docs site](https://
 
 ### Added
 
+- The repository is a shadcn GitHub registry: `npx shadcn@latest add ingfranciscastillo/contrib-graphs/classic-graph`. The docs site registry still works.
 - The site's top bar links to the GitHub repository with its star count. With no stars yet, or if the GitHub API can't be reached, it shows only the logo.
 - The 404 page shows an empty graph, "0 contributions on this page", in the chosen theme.
 
 ### Changed
 
+- `core.tsx` and every variant start with `'use client'` in the source, so components copied with the shadcn CLI work in Next.js Server Components. The npm package is unchanged: its components entry already had the directive.
 - The home has one main action, See variants. Read the docs became a quieter link, and the last gallery card now points to the docs on getting data from GitHub, GitLab or any list of dates instead of repeating the install command.
 - The main button takes the color of the chosen theme, like the logo and the focus ring.
 - The gallery, the footer, the previous/next links and the API page list the designs in the same order.

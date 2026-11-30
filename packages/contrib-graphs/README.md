@@ -33,7 +33,7 @@ Requires React 18 or later.
 Prefer to own the code? Copy any variant into your project with the shadcn CLI instead of installing the package:
 
 ```bash
-npx shadcn@latest add https://ingfranciscastillo.github.io/contrib-graphs/r/classic-graph.json
+npx shadcn@latest add ingfranciscastillo/contrib-graphs/classic-graph
 ```
 
 ## Next.js, Astro and server rendering

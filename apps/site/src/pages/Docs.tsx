@@ -4,7 +4,7 @@ import { fromDates } from 'contrib-graphs/data'
 import { useMemo, type ReactNode } from 'react'
 import { useLang, useLocaleParams } from '../i18n'
 import { useDemo } from '../search'
-import { CodeBlock, Section, Toc, registryUrl } from '../ui'
+import { CodeBlock, Section, Toc } from '../ui'
 import { PmCommand } from '../pm'
 
 /** Anclas iguales en los dos idiomas: un enlace a #themes funciona en /docs y en /es/docs. */
@@ -88,11 +88,11 @@ export function Activity({ contributions }) {
           <h3>{L('Copy into your project', 'Copiar a tu proyecto')}</h3>
           <p>
             {L(
-              'Use the shadcn CLI to copy the source of the variants you want into components/contrib-graphs, and edit it like your own code. Each variant brings the shared core with it. It needs a components.json, which npx shadcn@latest init creates.',
-              'Usa el CLI de shadcn para copiar el código de las variantes que quieras a components/contrib-graphs y editarlo como código tuyo. Cada variante trae consigo el núcleo compartido. Necesita un components.json, que crea npx shadcn@latest init.',
+              'The GitHub repository is also a shadcn registry. Use the shadcn CLI to copy the source of the variants you want into components/contrib-graphs, and edit it like your own code. Each variant brings the shared core with it. It needs a components.json, which npx shadcn@latest init creates.',
+              'El repositorio de GitHub también es un registry de shadcn. Usa el CLI de shadcn para copiar el código de las variantes que quieras a components/contrib-graphs y editarlo como código tuyo. Cada variante trae consigo el núcleo compartido. Necesita un components.json, que crea npx shadcn@latest init.',
             )}
           </p>
-          <PmCommand kind="dlx" arg={`shadcn@latest add ${registryUrl('classic-graph')}`} />
+          <PmCommand kind="dlx" arg="shadcn@latest add ingfranciscastillo/contrib-graphs/classic-graph" />
           <CodeBlock
             label="tsx"
             code={`import { ClassicGraph } from '@/components/contrib-graphs/variants/GridGraph'
@@ -101,7 +101,7 @@ import '@/components/contrib-graphs/styles.css'`}
           <p>
             {L('The GitHub, GitLab and sample data helpers are a separate item:', 'Los adaptadores de GitHub y GitLab y los datos de ejemplo son un item aparte:')}
           </p>
-          <PmCommand kind="dlx" arg={`shadcn@latest add ${registryUrl('contrib-graphs-data')}`} />
+          <PmCommand kind="dlx" arg="shadcn@latest add ingfranciscastillo/contrib-graphs/contrib-graphs-data" />
         </Section>
 
         <Section id="frameworks" title={title('frameworks')}>
