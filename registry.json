@@ -1,0 +1,242 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "contrib-graphs",
+  "homepage": "https://ingfranciscastillo.github.io/contrib-graphs/",
+  "items": [
+    {
+      "name": "contrib-graphs-core",
+      "type": "registry:component",
+      "title": "contrib-graphs core",
+      "description": "Shared types, themes, calendar helpers, interaction and styles used by every contribution graph. Import styles.css once in your app.",
+      "files": [
+        {
+          "path": "packages/contrib-graphs/src/types.ts",
+          "type": "registry:component",
+          "target": "components/contrib-graphs/types.ts"
+        },
+        {
+          "path": "packages/contrib-graphs/src/themes.ts",
+          "type": "registry:component",
+          "target": "components/contrib-graphs/themes.ts"
+        },
+        {
+          "path": "packages/contrib-graphs/src/utils.ts",
+          "type": "registry:component",
+          "target": "components/contrib-graphs/utils.ts"
+        },
+        {
+          "path": "packages/contrib-graphs/src/core.tsx",
+          "type": "registry:component",
+          "target": "components/contrib-graphs/core.tsx"
+        },
+        {
+          "path": "packages/contrib-graphs/src/styles.css",
+          "type": "registry:component",
+          "target": "components/contrib-graphs/styles.css"
+        }
+      ]
+    },
+    {
+      "name": "contrib-graphs-data",
+      "type": "registry:component",
+      "title": "contrib-graphs data helpers",
+      "description": "Adapters for GitHub, GitLab, plain dates and merged sources, plus deterministic sample data.",
+      "registryDependencies": [
+        "ingfranciscastillo/contrib-graphs/contrib-graphs-core"
+      ],
+      "files": [
+        {
+          "path": "packages/contrib-graphs/src/adapters/index.ts",
+          "type": "registry:component",
+          "target": "components/contrib-graphs/adapters/index.ts"
+        },
+        {
+          "path": "packages/contrib-graphs/src/sample.ts",
+          "type": "registry:component",
+          "target": "components/contrib-graphs/sample.ts"
+        }
+      ]
+    },
+    {
+      "name": "classic-graph",
+      "type": "registry:component",
+      "title": "ClassicGraph",
+      "description": "The classic weeks × days grid.",
+      "registryDependencies": [
+        "ingfranciscastillo/contrib-graphs/contrib-graphs-core"
+      ],
+      "files": [
+        {
+          "path": "packages/contrib-graphs/src/variants/GridGraph.tsx",
+          "type": "registry:component",
+          "target": "components/contrib-graphs/variants/GridGraph.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dots-graph",
+      "type": "registry:component",
+      "title": "DotsGraph",
+      "description": "Circles whose size also encodes intensity, so it still reads in monochrome.",
+      "registryDependencies": [
+        "ingfranciscastillo/contrib-graphs/contrib-graphs-core"
+      ],
+      "files": [
+        {
+          "path": "packages/contrib-graphs/src/variants/GridGraph.tsx",
+          "type": "registry:component",
+          "target": "components/contrib-graphs/variants/GridGraph.tsx"
+        }
+      ]
+    },
+    {
+      "name": "isometric-graph",
+      "type": "registry:component",
+      "title": "IsometricGraph",
+      "description": "Isometric columns whose height shows each day's activity.",
+      "registryDependencies": [
+        "ingfranciscastillo/contrib-graphs/contrib-graphs-core"
+      ],
+      "files": [
+        {
+          "path": "packages/contrib-graphs/src/isometric.ts",
+          "type": "registry:component",
+          "target": "components/contrib-graphs/isometric.ts"
+        },
+        {
+          "path": "packages/contrib-graphs/src/variants/IsometricGraph.tsx",
+          "type": "registry:component",
+          "target": "components/contrib-graphs/variants/IsometricGraph.tsx"
+        }
+      ]
+    },
+    {
+      "name": "terminal-graph",
+      "type": "registry:component",
+      "title": "TerminalGraph",
+      "description": "Real monospace text, for portfolios with a terminal look.",
+      "registryDependencies": [
+        "ingfranciscastillo/contrib-graphs/contrib-graphs-core"
+      ],
+      "files": [
+        {
+          "path": "packages/contrib-graphs/src/variants/TerminalGraph.tsx",
+          "type": "registry:component",
+          "target": "components/contrib-graphs/variants/TerminalGraph.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radial-graph",
+      "type": "registry:component",
+      "title": "RadialGraph",
+      "description": "The year as a ring: each week is a slice and each weekday a band.",
+      "registryDependencies": [
+        "ingfranciscastillo/contrib-graphs/contrib-graphs-core"
+      ],
+      "files": [
+        {
+          "path": "packages/contrib-graphs/src/variants/RadialGraph.tsx",
+          "type": "registry:component",
+          "target": "components/contrib-graphs/variants/RadialGraph.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skyline-graph",
+      "type": "registry:component",
+      "title": "SkylineGraph",
+      "description": "One building per week: your year as a city skyline.",
+      "registryDependencies": [
+        "ingfranciscastillo/contrib-graphs/contrib-graphs-core"
+      ],
+      "files": [
+        {
+          "path": "packages/contrib-graphs/src/variants/SkylineGraph.tsx",
+          "type": "registry:component",
+          "target": "components/contrib-graphs/variants/SkylineGraph.tsx"
+        }
+      ]
+    },
+    {
+      "name": "compact-graph",
+      "type": "registry:component",
+      "title": "CompactGraph",
+      "description": "A single row with the last N days, for headers, cards and footers.",
+      "registryDependencies": [
+        "ingfranciscastillo/contrib-graphs/contrib-graphs-core"
+      ],
+      "files": [
+        {
+          "path": "packages/contrib-graphs/src/variants/CompactGraph.tsx",
+          "type": "registry:component",
+          "target": "components/contrib-graphs/variants/CompactGraph.tsx"
+        }
+      ]
+    },
+    {
+      "name": "months-graph",
+      "type": "registry:component",
+      "title": "MonthsGraph",
+      "description": "One small calendar per month. The months wrap onto new rows, so it fits narrow screens.",
+      "registryDependencies": [
+        "ingfranciscastillo/contrib-graphs/contrib-graphs-core"
+      ],
+      "files": [
+        {
+          "path": "packages/contrib-graphs/src/variants/MonthsGraph.tsx",
+          "type": "registry:component",
+          "target": "components/contrib-graphs/variants/MonthsGraph.tsx"
+        }
+      ]
+    },
+    {
+      "name": "waveform-graph",
+      "type": "registry:component",
+      "title": "WaveformGraph",
+      "description": "One bar per day, mirrored on a center line: your year as a sound wave.",
+      "registryDependencies": [
+        "ingfranciscastillo/contrib-graphs/contrib-graphs-core"
+      ],
+      "files": [
+        {
+          "path": "packages/contrib-graphs/src/variants/WaveformGraph.tsx",
+          "type": "registry:component",
+          "target": "components/contrib-graphs/variants/WaveformGraph.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stitch-graph",
+      "type": "registry:component",
+      "title": "StitchGraph",
+      "description": "Cross-stitch on aida cloth: each active day is an X, thicker and darker the busier it was.",
+      "registryDependencies": [
+        "ingfranciscastillo/contrib-graphs/contrib-graphs-core"
+      ],
+      "files": [
+        {
+          "path": "packages/contrib-graphs/src/variants/StitchGraph.tsx",
+          "type": "registry:component",
+          "target": "components/contrib-graphs/variants/StitchGraph.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pulse-graph",
+      "type": "registry:component",
+      "title": "PulseGraph",
+      "description": "Weekly totals as a smooth line: the shape of your rhythm over the year.",
+      "registryDependencies": [
+        "ingfranciscastillo/contrib-graphs/contrib-graphs-core"
+      ],
+      "files": [
+        {
+          "path": "packages/contrib-graphs/src/variants/PulseGraph.tsx",
+          "type": "registry:component",
+          "target": "components/contrib-graphs/variants/PulseGraph.tsx"
+        }
+      ]
+    }
+  ]
+}

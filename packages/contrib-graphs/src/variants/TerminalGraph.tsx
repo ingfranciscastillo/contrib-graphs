@@ -1,3 +1,5 @@
+'use client'
+
 import { Fragment, useMemo, useState } from 'react'
 import { GraphShell, cellDelay, describeDay, periodText, summaryOf, useCalendarGraph, useIsomorphicLayoutEffect } from '../core'
 import type { BaseGraphProps, Level } from '../types'

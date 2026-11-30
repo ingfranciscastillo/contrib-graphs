@@ -1,3 +1,5 @@
+'use client'
+
 import { useMemo } from 'react'
 import { GraphShell, cellDelay, defaultTitle, describeDay, summaryOf, useCalendarGraph, useSvgId } from '../core'
 import type { BaseGraphProps, Level } from '../types'

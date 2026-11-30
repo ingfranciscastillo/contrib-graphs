@@ -1,3 +1,5 @@
+'use client'
+
 import { useCallback, useMemo, useRef } from 'react'
 import { GraphShell, defaultTitle, summaryOf, useFitWeeks, useGraphInteraction, useSvgId } from '../core'
 import type { BaseGraphProps, CalendarDay } from '../types'

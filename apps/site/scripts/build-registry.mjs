@@ -8,6 +8,11 @@
  * Escribe public/r/<item>.json y public/r/registry.json (el índice). Se ejecuta en
  * cada build del sitio; la carpeta generada no se versiona.
  *
+ * También escribe registry.json en la raíz del repositorio (este sí se versiona), para
+ * instalar desde GitHub sin pasar por el sitio:
+ *
+ *   npx shadcn@latest add ingfranciscastillo/contrib-graphs/classic-graph
+ *
  * SITE_URL es la URL pública del sitio: las variantes dependen del núcleo por URL
  * absoluta, que es como shadcn resuelve dependencias entre items de un registry propio.
  */
@@ -24,9 +29,6 @@ const TARGET = 'components/contrib-graphs'
 
 const api = JSON.parse(await readFile(resolve(SITE, 'src/data/api.json'), 'utf8'))
 const describe = (component) => api.components.find((c) => c.name === component)?.description ?? ''
-
-/** Archivos con hooks: llevan "use client" para que funcionen en Server Components de Next.js. */
-const CLIENT = /^(core\.tsx|variants\/.+\.tsx)$/
 
 const CORE = ['types.ts', 'themes.ts', 'utils.ts', 'core.tsx', 'styles.css']
 
@@ -59,10 +61,39 @@ const items = [
   ].map(([name, component, files]) => ({ name, title: component, description: describe(component), files, core: true, component })),
 ]
 
+/** core.tsx y las variantes ya empiezan con "use client" en el paquete: se copian tal cual. */
 async function fileEntry(path) {
-  let content = await readFile(resolve(SRC, path), 'utf8')
-  if (CLIENT.test(path)) content = `'use client'\n\n${content}`
+  const content = await readFile(resolve(SRC, path), 'utf8')
   return { path: `contrib-graphs/${path}`, type: 'registry:component', target: `${TARGET}/${path}`, content }
+}
+
+/** Repositorio de GitHub: `npx shadcn add ingfranciscastillo/contrib-graphs/<item>`. */
+export const GITHUB_REPO = 'ingfranciscastillo/contrib-graphs'
+/** registry.json de la raíz del repositorio, para el registry de GitHub de shadcn. */
+export const GITHUB_INDEX = resolve(SITE, '../../registry.json')
+
+/**
+ * El mismo registry como registry de GitHub: apunta a los archivos fuente del paquete
+ * en vez de llevar el código, y las dependencias usan la dirección `owner/repo/item`.
+ */
+export function buildGithubRegistry() {
+  return {
+    $schema: 'https://ui.shadcn.com/schema/registry.json',
+    name: 'contrib-graphs',
+    homepage: SITE_URL,
+    items: items.map((item) => ({
+      name: item.name,
+      type: 'registry:component',
+      title: item.title,
+      description: item.description,
+      ...(item.core ? { registryDependencies: [`${GITHUB_REPO}/contrib-graphs-core`] } : {}),
+      files: item.files.map((path) => ({
+        path: `packages/contrib-graphs/src/${path}`,
+        type: 'registry:component',
+        target: `${TARGET}/${path}`,
+      })),
+    })),
+  }
 }
 
 export async function buildRegistry() {
@@ -93,5 +124,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await mkdir(OUT, { recursive: true })
   for (const [name, item] of Object.entries(built)) await writeFile(resolve(OUT, `${name}.json`), JSON.stringify(item, null, 2) + '\n')
   await writeFile(resolve(OUT, 'registry.json'), JSON.stringify(index, null, 2) + '\n')
+  await writeFile(GITHUB_INDEX, JSON.stringify(buildGithubRegistry(), null, 2) + '\n')
   console.log(`registry: ${Object.keys(built).length} items → public/r (${SITE_URL}r/)`)
 }
